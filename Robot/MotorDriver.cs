@@ -50,7 +50,7 @@ public sealed class MotorDriver : IDisposable
         _rIn1 = rightIn1;
         _rIn2 = rightIn2;
 
-        _gpio = new GpioController(PinNumberingScheme.Gpio);
+        _gpio = new GpioController(PinNumberingScheme.Logical);
 
         // Abrir pinos de direção
         foreach (int pin in new[] { leftIn1, leftIn2, rightIn1, rightIn2 })
@@ -72,11 +72,11 @@ public sealed class MotorDriver : IDisposable
 
     /// <summary>Avança com a velocidade indicada (0–100 %).</summary>
     public void Forward(int speed = 75) =>
-        SetMotors(speed, speed, forward: true, forward: true);
+        SetMotors(speed, speed, leftForward: true, rightForward: true);
 
     /// <summary>Recua com a velocidade indicada (0–100 %).</summary>
     public void Backward(int speed = 70) =>
-        SetMotors(speed, speed, forward: false, forward: false);
+        SetMotors(speed, speed, leftForward: false, rightForward: false);
 
     /// <summary>Gira para a esquerda (motor direito avança, esquerdo recua).</summary>
     public void TurnLeft(int speed = 65) =>
@@ -132,10 +132,6 @@ public sealed class MotorDriver : IDisposable
         _leftPwm.DutyCycle  = Math.Clamp(leftSpeed,  0, 100);
         _rightPwm.DutyCycle = Math.Clamp(rightSpeed, 0, 100);
     }
-
-    // Overload para simplificar chamadas com a mesma direção nos dois lados
-    private void SetMotors(int leftSpeed, int rightSpeed, bool forward, bool _) =>
-        SetMotors(leftSpeed, rightSpeed, forward, forward);
 
     // ── IDisposable ────────────────────────────────────────────────────────
     public void Dispose()
