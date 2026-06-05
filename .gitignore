@@ -1,0 +1,19 @@
+## .NET / C#
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+*.vs/
+.vs/
+
+## Publish output
+publish/
+out/
+
+## Dotnet secrets
+appsettings.*.json
+
+## OS
+Thumbs.db
+.DS_Store
